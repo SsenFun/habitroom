@@ -10,24 +10,34 @@
 <link rel="manifest" href="manifest.json"/>
 <link rel="apple-touch-icon" href="icon-192.png"/>
 <title>습관방</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <style>
 :root {
-  --bg:#ffffff; --bg2:#f5f5f3; --bg3:#ebebe7;
-  --text:#111; --text2:#666; --text3:#aaa;
-  --border:rgba(0,0,0,.08); --border2:rgba(0,0,0,.15);
-  --green:#1D9E75; --green-bg:rgba(29,158,117,.07);
-  --blue:#185FA5; --r:12px; --r-sm:8px;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bot: env(safe-area-inset-bottom, 0px);
+  --bg:#ffffff;
+  --bg2:#f5f5f3;
+  --bg3:#e8e8e4;
+  --text:#111111;
+  --text2:#666666;
+  --text3:#aaaaaa;
+  --border:rgba(0,0,0,.08);
+  --border2:rgba(0,0,0,.15);
+  --green:#1D9E75;
+  --green-bg:rgba(29,158,117,.07);
+  --blue:#185FA5;
+  --r:12px;
+  --r-sm:8px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bot:env(safe-area-inset-bottom,0px);
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --bg:#161616; --bg2:#222; --bg3:#2c2c2c;
-    --text:#e8e8e4; --text2:#888; --text3:#555;
-    --border:rgba(255,255,255,.08); --border2:rgba(255,255,255,.16);
+    --bg:#161616;
+    --bg2:#222222;
+    --bg3:#2c2c2c;
+    --text:#e8e8e4;
+    --text2:#888888;
+    --text3:#555555;
+    --border:rgba(255,255,255,.08);
+    --border2:rgba(255,255,255,.16);
     --green-bg:rgba(29,158,117,.12);
   }
 }
@@ -35,11 +45,10 @@
 html,body{height:100%;overscroll-behavior:none;}
 body{
   font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;
-  background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;
+  background:var(--bg);color:var(--text);
+  font-size:15px;line-height:1.5;
   padding-top:var(--safe-top);
 }
-
-/* bottom nav */
 .bnav{
   position:fixed;bottom:0;left:0;right:0;
   background:var(--bg);border-top:.5px solid var(--border);
@@ -52,81 +61,98 @@ body{
   font-size:10px;color:var(--text3);letter-spacing:.02em;
 }
 .bnav-btn.on{color:var(--green);}
-.bnav-icon{font-size:22px;line-height:1;}
-.bnav-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
-
-/* page */
+.bnav-btn svg{
+  width:22px;height:22px;fill:none;stroke:currentColor;
+  stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+}
 .page{display:none;padding:20px 16px 90px;max-width:600px;margin:0 auto;}
 .page.on{display:block;}
-.page-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;}
-.page-title{font-size:24px;font-weight:700;color:var(--text);}
-
-/* sync pill */
+.page-title{font-size:24px;font-weight:700;color:var(--text);margin-bottom:16px;}
 .sync-pill{
   display:inline-flex;align-items:center;gap:6px;
-  padding:5px 11px;background:var(--bg2);border-radius:20px;
-  border:.5px solid var(--border);margin-bottom:16px;
+  padding:5px 12px;background:var(--bg2);
+  border-radius:20px;border:.5px solid var(--border);
+  margin-bottom:16px;
 }
 .sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
 .sdot.ok{background:#1D9E75;}
 .sdot.busy{background:#EF9F27;animation:blink .9s infinite;}
 .sdot.err{background:#E24B4A;}
+.sdot.local{background:#aaaaaa;}
 @keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
 .stxt{font-size:11px;color:var(--text2);}
-.sync-refresh{font-size:12px;background:none;border:none;cursor:pointer;color:var(--text3);padding:0 2px;margin-left:2px;}
-
-/* summary bar */
-.sumbar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:18px;}
+.sync-refresh{font-size:14px;background:none;border:none;cursor:pointer;color:var(--text3);padding:0 2px;margin-left:2px;}
+.sumbar{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:.5px solid var(--border);border-radius:var(--r);
+  overflow:hidden;margin-bottom:18px;
+}
 .sbc{background:var(--bg);padding:12px 14px;}
 .sbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
 .sbv{font-size:21px;font-weight:700;color:var(--text);}
 .sbu{font-size:11px;font-weight:400;color:var(--text3);margin-left:1px;}
-
-/* date nav */
 .date-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
 .date-lbl{font-size:17px;font-weight:600;color:var(--text);}
 .dnav{display:flex;gap:6px;align-items:center;}
-.dnav button{background:none;border:.5px solid var(--border);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:15px;color:var(--text2);display:flex;align-items:center;justify-content:center;}
-.dnav button:active{background:var(--bg2);}
-.today-btn{font-size:12px;color:var(--text3);background:none;border:none;cursor:pointer;padding:0 6px;}
-
-/* member cards */
+.dnav button{
+  background:none;border:.5px solid var(--border);border-radius:8px;
+  width:32px;height:32px;cursor:pointer;font-size:15px;
+  color:var(--text2);display:flex;align-items:center;justify-content:center;
+}
+.today-lnk{font-size:12px;color:var(--text3);background:none;border:none;cursor:pointer;padding:0 6px;}
 .mcards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:8px;}
 .mcard{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r);padding:14px;}
 .mcard.done{border-color:var(--green);background:var(--green-bg);}
 .mcard-head{display:flex;align-items:center;gap:9px;margin-bottom:11px;}
-.av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.av{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+}
 .mcard-name{font-size:14px;font-weight:600;color:var(--text);}
 .mcard-rate{font-size:12px;color:var(--text3);margin-top:1px;}
 .hrow{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:.5px solid var(--border);}
 .hrow:last-child{border-bottom:none;}
-.hck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border2);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.hck{
+  width:20px;height:20px;border-radius:50%;
+  border:1.5px solid var(--border2);cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
 .hck.on{border-color:var(--green);background:var(--green);}
-.hck.on::after{content:'';width:5px;height:8px;border:2px solid #fff;border-top:none;border-left:none;transform:rotate(45deg) translate(-1px,-1px);display:block;}
+.hck.on::after{
+  content:'';width:5px;height:8px;
+  border:2px solid #fff;border-top:none;border-left:none;
+  transform:rotate(45deg) translate(-1px,-1px);display:block;
+}
 .hname{flex:1;font-size:13px;color:var(--text);}
 .hname.done{color:var(--text3);text-decoration:line-through;}
 .no-habit{font-size:12px;color:var(--text3);text-align:center;padding:10px 0;}
-
-/* calendar */
 .cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
 .cal-month{font-size:17px;font-weight:600;color:var(--text);}
 .cal-btns{display:flex;gap:6px;align-items:center;}
-.cal-btns button{background:none;border:.5px solid var(--border);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:15px;color:var(--text2);display:flex;align-items:center;justify-content:center;}
+.cal-btns button{
+  background:none;border:.5px solid var(--border);border-radius:8px;
+  width:32px;height:32px;cursor:pointer;font-size:15px;
+  color:var(--text2);display:flex;align-items:center;justify-content:center;
+}
+.cal-lnk{font-size:12px;color:var(--text3);background:none;border:none;cursor:pointer;padding:0 6px;white-space:nowrap;}
 .mf-wrap{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
 .mf-btn{font-size:12px;padding:5px 12px;border-radius:20px;border:.5px solid var(--border2);background:none;cursor:pointer;color:var(--text2);}
 .mf-btn.on{color:#fff;border-color:transparent;}
 .cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
 .cdow{text-align:center;font-size:11px;color:var(--text3);padding:4px 0 8px;}
-.cday{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:.5px solid transparent;}
-.cday:active{background:var(--bg2);}
+.cday{
+  aspect-ratio:1;border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;border:.5px solid transparent;
+}
 .cday.other{opacity:.25;}
 .cday.today{border-color:var(--blue);}
 .cday.sel{background:var(--bg2);border-color:var(--border2);}
 .cnum{font-size:13px;color:var(--text);line-height:1;}
 .cpips{display:flex;gap:2px;margin-top:3px;flex-wrap:wrap;justify-content:center;max-width:32px;}
 .cpip{width:5px;height:5px;border-radius:50%;}
-
-/* stats */
 .stat-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px;}
 .stat-card{background:var(--bg2);border-radius:var(--r-sm);padding:13px;}
 .stat-card .sl{font-size:11px;color:var(--text3);margin-bottom:4px;}
@@ -143,12 +169,9 @@ body{
 .hsr-track{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;}
 .hsr-fill{height:100%;border-radius:3px;}
 .hsr-pct{font-size:12px;color:var(--text2);min-width:34px;text-align:right;}
-
-/* settings */
 .sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
 .sec-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);}
 .btn-add{font-size:13px;background:none;border:.5px solid var(--border2);border-radius:8px;padding:6px 14px;cursor:pointer;color:var(--text2);}
-.btn-add:active{background:var(--bg2);}
 .mset{background:var(--bg);border:.5px solid var(--border);border-radius:var(--r);margin-bottom:8px;overflow:hidden;}
 .mset-head{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;}
 .mset-head:active{background:var(--bg2);}
@@ -160,67 +183,61 @@ body{
 .htag-del{background:none;border:none;cursor:pointer;font-size:18px;color:var(--text3);padding:2px 6px;margin-left:auto;}
 .mdel-btn{background:none;border:none;cursor:pointer;font-size:18px;color:var(--text3);padding:2px 6px;}
 .em-row{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap;}
-.em{font-size:16px;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:.5px solid transparent;}
-.em:active{background:var(--bg2);}
+.em{
+  font-size:16px;cursor:pointer;width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:8px;border:.5px solid transparent;
+}
 .em.sel{border-color:var(--blue);background:rgba(24,95,165,.1);}
 .add-row{display:flex;gap:8px;margin-top:8px;}
-.add-row input{flex:1;border:.5px solid var(--border2);border-radius:10px;padding:9px 12px;font-size:14px;background:var(--bg);color:var(--text);outline:none;-webkit-appearance:none;}
+.add-row input{
+  flex:1;border:.5px solid var(--border2);border-radius:10px;
+  padding:9px 12px;font-size:14px;
+  background:var(--bg);color:var(--text);
+  outline:none;-webkit-appearance:none;
+}
 .add-row input:focus{border-color:var(--blue);}
-.add-row button{border:.5px solid var(--border2);background:var(--bg);border-radius:10px;padding:9px 16px;font-size:13px;cursor:pointer;color:var(--text);white-space:nowrap;}
-.add-row button:active{background:var(--bg2);}
+.add-row button{
+  border:.5px solid var(--border2);background:var(--bg);
+  border-radius:10px;padding:9px 16px;font-size:13px;
+  cursor:pointer;color:var(--text);white-space:nowrap;
+}
 .form-box{background:var(--bg2);border-radius:var(--r);padding:14px;margin-bottom:10px;}
 .empty{padding:28px 0;text-align:center;font-size:14px;color:var(--text3);}
-
-/* install banner */
-.install-banner{
-  display:none;align-items:center;gap:10px;
-  margin-bottom:14px;padding:12px 14px;
-  background:rgba(29,158,117,.1);border:.5px solid rgba(29,158,117,.3);
-  border-radius:var(--r);
-}
-.install-banner.show{display:flex;}
-.install-banner p{flex:1;font-size:13px;color:var(--text);}
-.install-banner button{font-size:13px;background:var(--green);color:#fff;border:none;border-radius:8px;padding:7px 14px;cursor:pointer;white-space:nowrap;}
 </style>
 </head>
 <body>
 
-<!-- install banner -->
-<div class="install-banner" id="install-banner">
-  <p>📲 홈 화면에 앱으로 설치하면 더 편해요!</p>
-  <button onclick="installApp()">설치</button>
-  <button onclick="dismissInstall()" style="background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer;padding:0 4px;">×</button>
-</div>
-
-<!-- pages -->
+<!-- 오늘 -->
 <div class="page on" id="p-today">
-  <div class="page-head">
-    <div class="page-title">오늘</div>
-  </div>
+  <div class="page-title">오늘</div>
   <div class="sync-pill">
-    <span class="sdot busy" id="sdot"></span>
-    <span class="stxt" id="stxt">연결 중...</span>
-    <button class="sync-refresh" onclick="manualSync()">↻</button>
+    <span class="sdot local" id="sdot"></span>
+    <span class="stxt" id="stxt">로컬 저장 중...</span>
+    <button class="sync-refresh" onclick="manualSync()" title="새로고침">&#8635;</button>
   </div>
   <div id="today-content"></div>
 </div>
 
+<!-- 통계 -->
 <div class="page" id="p-stats">
-  <div class="page-head"><div class="page-title">통계</div></div>
+  <div class="page-title">통계</div>
   <div id="stats-content"></div>
 </div>
 
+<!-- 달력 -->
 <div class="page" id="p-cal">
-  <div class="page-head"><div class="page-title">달력</div></div>
+  <div class="page-title">달력</div>
   <div id="cal-content"></div>
 </div>
 
+<!-- 설정 -->
 <div class="page" id="p-settings">
-  <div class="page-head"><div class="page-title">설정</div></div>
+  <div class="page-title">설정</div>
   <div id="settings-content"></div>
 </div>
 
-<!-- bottom nav -->
+<!-- 하단 내비 -->
 <nav class="bnav">
   <button class="bnav-btn on" id="bn-today" onclick="sv('today')">
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -231,7 +248,7 @@ body{
     통계
   </button>
   <button class="bnav-btn" id="bn-cal" onclick="sv('cal')">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/></svg>
     달력
   </button>
   <button class="bnav-btn" id="bn-settings" onclick="sv('settings')">
@@ -240,20 +257,17 @@ body{
   </button>
 </nav>
 
-<script>
-/* Firebase */
-firebase.initializeApp({
-  apiKey:      "AIzaSyB-ebtxkbxOjGwRblXQHbkFN_R2IsInpdc",
-  authDomain:  "habit-room.firebaseapp.com",
-  databaseURL: "https://habit-room-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId:   "habit-room"
-});
-const db = firebase.database();
-const fbSet    = (path,val) => db.ref(path).set(val);
-const fbGet    = (path)     => db.ref(path).once('value').then(s=>s.exists()?s.val():null);
-const fbListen = (path,cb)  => db.ref(path).on('value', s=>cb(s.exists()?s.val():null));
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 
-/* palette */
+<script>
+/* ================================================
+   핵심 원칙:
+   1. 페이지 로드 즉시 로컬 데이터로 렌더링
+   2. Firebase는 별도 스크립트로 나중에 로드
+   3. Firebase 실패해도 앱은 완전히 동작
+   ================================================ */
+
 const MC=[
   {bg:'#E1F5EE',text:'#085041'},{bg:'#EEEDFE',text:'#3C3489'},
   {bg:'#FAECE7',text:'#712B13'},{bg:'#FBEAF0',text:'#72243E'},
@@ -269,33 +283,40 @@ const MC_DK=[
   {bg:'#2C2C2A',text:'#D3D1C7'},{bg:'#085041',text:'#9FE1CB'},
 ];
 const EMOJIS=['📚','✍️','🎯','🏃','🧘','💧','🌙','🎵','🌿','🖊️','💪','🍎','🛌','🎨','🧠'];
-const isDark = ()=>matchMedia('(prefers-color-scheme:dark)').matches;
-const getC   = i=>(isDark()?MC_DK:MC)[i%10];
+const isDark=()=>matchMedia('(prefers-color-scheme:dark)').matches;
+const getC=i=>(isDark()?MC_DK:MC)[i%10];
 
-/* state */
 const todayD=new Date();todayD.setHours(0,0,0,0);
-const dk   = d=>d.toISOString().slice(0,10);
+const dk=d=>d.toISOString().slice(0,10);
 const todayKey=dk(todayD);
-const hhmm = d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 
 let view='today',curDay=new Date(todayD),calY=todayD.getFullYear(),calM=todayD.getMonth();
 let calFilter='all',statMember=null,expandedM=null,selEm={},showMForm=false;
 let nextMId=1,nextHId=1,members=[],checks={};
 let chartA=null,chartB=null;
+let fbConnected=false,fbDB=null;
 
-/* sync UI */
-function ss(status,msg){
-  const dot=document.getElementById('sdot'),txt=document.getElementById('stxt');
-  if(!dot||!txt)return;
-  dot.className='sdot '+status;
-  txt.textContent=msg;
+/* ---- 로컬 저장 ---- */
+function saveLocal(){
+  try{
+    localStorage.setItem('hr_m',JSON.stringify({members,nextMId,nextHId}));
+    localStorage.setItem('hr_c',JSON.stringify(checks));
+  }catch(e){}
 }
-
-/* default */
+function loadLocal(){
+  try{
+    const m=JSON.parse(localStorage.getItem('hr_m')||'null');
+    if(m){members=m.members||[];nextMId=m.nextMId||1;nextHId=m.nextHId||1;}
+    else initDef();
+    checks=JSON.parse(localStorage.getItem('hr_c')||'{}')||{};
+  }catch(e){initDef();}
+  if(members.length&&!statMember)statMember=members[0].id;
+}
 function initDef(){
   nextMId=1;nextHId=1;
   members=[
-    {id:nextMId++,name:'나',     color:0,habits:[{id:nextHId++,emoji:'📚',name:'책 읽기'},{id:nextHId++,emoji:'✍️',name:'글쓰기'}]},
+    {id:nextMId++,name:'나',      color:0,habits:[{id:nextHId++,emoji:'📚',name:'책 읽기'},{id:nextHId++,emoji:'✍️',name:'글쓰기'}]},
     {id:nextMId++,name:'구성원 2',color:1,habits:[]},
     {id:nextMId++,name:'구성원 3',color:2,habits:[]},
     {id:nextMId++,name:'구성원 4',color:3,habits:[]},
@@ -304,47 +325,74 @@ function initDef(){
   ];
 }
 
-/* load / save */
-async function loadAll(){
-  ss('busy','불러오는 중...');
-  try{
-    const [mData,cData]=await Promise.all([fbGet('habitroom/members'),fbGet('habitroom/checks')]);
-    if(mData){members=mData.list||[];nextMId=mData.nextMId||1;nextHId=mData.nextHId||1;}
-    else{initDef();await saveMembers();}
-    checks=cData||{};
-    if(members.length&&!statMember)statMember=members[0].id;
-    ss('ok','연결됨 · '+hhmm(new Date()));
-  }catch(e){ss('err','연결 실패 (오프라인)');initDef();render();}
+/* ---- 동기화 표시 ---- */
+function ss(status,msg){
+  const dot=document.getElementById('sdot'),txt=document.getElementById('stxt');
+  if(dot)dot.className='sdot '+status;
+  if(txt)txt.textContent=msg;
 }
+
+/* ---- Firebase 저장 ---- */
 async function saveMembers(){
-  try{await fbSet('habitroom/members',{list:members,nextMId,nextHId});ss('ok','저장됨 · '+hhmm(new Date()));}
+  saveLocal();
+  if(!fbConnected||!fbDB)return;
+  try{await fbDB.ref('habitroom/members').set({list:members,nextMId,nextHId});ss('ok','저장됨 · '+hhmm(new Date()));}
   catch(e){ss('err','저장 실패');}
 }
 async function saveChecks(){
-  try{await fbSet('habitroom/checks',checks);ss('ok','저장됨 · '+hhmm(new Date()));}
+  saveLocal();
+  if(!fbConnected||!fbDB)return;
+  try{await fbDB.ref('habitroom/checks').set(checks);ss('ok','저장됨 · '+hhmm(new Date()));}
   catch(e){ss('err','저장 실패');}
 }
+
+/* ---- Firebase 리스너 ---- */
 function startListeners(){
-  fbListen('habitroom/members',data=>{
-    if(!data)return;
-    const nM=data.list||[];
+  if(!fbDB)return;
+  fbDB.ref('habitroom/members').on('value',snap=>{
+    if(!snap.exists())return;
+    const d=snap.val(),nM=d.list||[];
     if(JSON.stringify(nM)!==JSON.stringify(members)){
-      members=nM;nextMId=data.nextMId||1;nextHId=data.nextHId||1;
+      members=nM;nextMId=d.nextMId||1;nextHId=d.nextHId||1;
       if(members.length&&!statMember)statMember=members[0].id;
-      ss('ok','동기화됨 · '+hhmm(new Date()));render();
+      ss('ok','동기화됨 · '+hhmm(new Date()));
+      saveLocal();render();
     }
   });
-  fbListen('habitroom/checks',data=>{
-    const c=data||{};
+  fbDB.ref('habitroom/checks').on('value',snap=>{
+    const c=snap.exists()?snap.val():{};
     if(JSON.stringify(c)!==JSON.stringify(checks)){
-      checks=c;ss('ok','동기화됨 · '+hhmm(new Date()));render();
+      checks=c;ss('ok','동기화됨 · '+hhmm(new Date()));
+      saveLocal();render();
     }
   });
 }
-async function manualSync(){await loadAll();render();}
 
-/* helpers */
-const ck=(mId,hId,k)=>`${mId}_${hId}_${k}`;
+/* ---- Firebase 초기 로드 ---- */
+async function loadFromFirebase(){
+  if(!fbDB)return;
+  ss('busy','불러오는 중...');
+  try{
+    const[mS,cS]=await Promise.all([
+      fbDB.ref('habitroom/members').once('value'),
+      fbDB.ref('habitroom/checks').once('value'),
+    ]);
+    if(mS.exists()){const d=mS.val();members=d.list||[];nextMId=d.nextMId||1;nextHId=d.nextHId||1;}
+    else{await fbDB.ref('habitroom/members').set({list:members,nextMId,nextHId});}
+    checks=cS.exists()?cS.val():{};
+    if(members.length&&!statMember)statMember=members[0].id;
+    ss('ok','실시간 연결됨 · '+hhmm(new Date()));
+    saveLocal();render();startListeners();
+  }catch(e){ss('err','연결 실패');}
+}
+
+async function manualSync(){
+  if(fbConnected)await loadFromFirebase();
+  else{loadLocal();ss('local','로컬 모드');render();}
+}
+
+/* ---- 체크 ---- */
+const ck=(mId,hId,k)=>mId+'_'+hId+'_'+k;
 const isChk=(mId,hId,k)=>!!checks[ck(mId,hId,k)];
 async function togChk(mId,hId,k){
   const key=ck(mId,hId,k);
@@ -356,7 +404,7 @@ function mRate(m,k){
   return Math.round(m.habits.filter(h=>isChk(m.id,h.id,k)).length/m.habits.length*100);
 }
 
-/* view */
+/* ---- 뷰 전환 ---- */
 function sv(v){
   view=v;
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
@@ -367,57 +415,63 @@ function sv(v){
     if(chartA){try{chartA.destroy();}catch(e){}chartA=null;}
     if(chartB){try{chartB.destroy();}catch(e){}chartB=null;}
   }
-  render();
-  window.scrollTo(0,0);
+  render();window.scrollTo(0,0);
 }
 function render(){
-  if(view==='today')    renderToday();
-  else if(view==='stats')    renderStats();
-  else if(view==='cal')      renderCal();
-  else                       renderSettings();
+  if(view==='today')renderToday();
+  else if(view==='stats')renderStats();
+  else if(view==='cal')renderCal();
+  else renderSettings();
 }
 
-/* ════ 오늘 ════ */
+/* ======== 오늘 ======== */
 function renderToday(){
   const el=document.getElementById('today-content');
   const k=dk(curDay),isT=k===todayKey;
   let tH=0,dH=0,aD=0;
-  members.forEach(m=>{tH+=m.habits.length;dH+=m.habits.filter(h=>isChk(m.id,h.id,k)).length;if(m.habits.length>0&&mRate(m,k)===100)aD++;});
-
-  let html=`<div class="date-row">
-    <span class="date-lbl">${isT?'오늘, '+(todayD.getMonth()+1)+'월 '+todayD.getDate()+'일':(curDay.getMonth()+1)+'월 '+curDay.getDate()+'일'}</span>
-    <div class="dnav">
-      <button onclick="nd(-1)">←</button>
-      <button class="today-btn" onclick="gt()">오늘</button>
-      <button onclick="nd(1)" style="opacity:${curDay>=todayD?.3:1}">→</button>
-    </div>
-  </div>
-  <div class="sumbar">
-    <div class="sbc"><div class="sbl">완료</div><div class="sbv">${dH}<span class="sbu">/${tH}</span></div></div>
-    <div class="sbc"><div class="sbl">달성률</div><div class="sbv">${tH?Math.round(dH/tH*100):0}<span class="sbu">%</span></div></div>
-    <div class="sbc"><div class="sbl">전원완료</div><div class="sbv">${aD}<span class="sbu">명</span></div></div>
-  </div>
-  <div class="mcards">`;
-
+  members.forEach(m=>{
+    tH+=m.habits.length;
+    dH+=m.habits.filter(h=>isChk(m.id,h.id,k)).length;
+    if(m.habits.length>0&&mRate(m,k)===100)aD++;
+  });
+  let html='<div class="date-row">'
+    +'<span class="date-lbl">'+(isT?'오늘, '+(todayD.getMonth()+1)+'월 '+todayD.getDate()+'일':(curDay.getMonth()+1)+'월 '+curDay.getDate()+'일')+'</span>'
+    +'<div class="dnav">'
+    +'<button onclick="nd(-1)">\u2190</button>'
+    +'<button class="today-lnk" onclick="gt()">오늘</button>'
+    +'<button onclick="nd(1)" style="opacity:'+(curDay>=todayD?.3:1)+'">\u2192</button>'
+    +'</div></div>'
+    +'<div class="sumbar">'
+    +'<div class="sbc"><div class="sbl">완료</div><div class="sbv">'+dH+'<span class="sbu">/'+tH+'</span></div></div>'
+    +'<div class="sbc"><div class="sbl">달성률</div><div class="sbv">'+(tH?Math.round(dH/tH*100):0)+'<span class="sbu">%</span></div></div>'
+    +'<div class="sbc"><div class="sbl">전원완료</div><div class="sbv">'+aD+'<span class="sbu">명</span></div></div>'
+    +'</div>'
+    +'<div class="mcards">';
   members.forEach(m=>{
     const c=getC(m.color),rate=mRate(m,k),ad=rate===100&&m.habits.length>0;
-    html+=`<div class="mcard${ad?' done':''}">
-      <div class="mcard-head">
-        <div class="av" style="background:${c.bg};color:${c.text}">${m.name.slice(0,2)}</div>
-        <div><div class="mcard-name">${m.name}</div><div class="mcard-rate">${m.habits.length?rate+'%':'없음'}</div></div>
-      </div><div>`;
-    if(!m.habits.length){html+=`<div class="no-habit">습관 없음</div>`;}
-    else m.habits.forEach(h=>{
-      const on=isChk(m.id,h.id,k);
-      html+=`<div class="hrow"><div class="hck${on?' on':''}" onclick="togChk(${m.id},${h.id},'${k}')"></div><span class="hname${on?' done':''}">${h.emoji} ${h.name}</span></div>`;
-    });
-    html+=`</div></div>`;
+    html+='<div class="mcard'+(ad?' done':'')+'"><div class="mcard-head">'
+      +'<div class="av" style="background:'+c.bg+';color:'+c.text+'">'+m.name.slice(0,2)+'</div>'
+      +'<div><div class="mcard-name">'+m.name+'</div>'
+      +'<div class="mcard-rate">'+(m.habits.length?rate+'%':'없음')+'</div></div>'
+      +'</div><div>';
+    if(!m.habits.length){
+      html+='<div class="no-habit">습관 없음</div>';
+    }else{
+      m.habits.forEach(h=>{
+        const on=isChk(m.id,h.id,k);
+        html+='<div class="hrow">'
+          +'<div class="hck'+(on?' on':'')+'" onclick="togChk('+m.id+','+h.id+',\''+k+'\')"></div>'
+          +'<span class="hname'+(on?' done':'')+'">'+h.emoji+' '+h.name+'</span>'
+          +'</div>';
+      });
+    }
+    html+='</div></div>';
   });
-  html+=`</div>`;
+  html+='</div>';
   el.innerHTML=html;
 }
 
-/* ════ 통계 ════ */
+/* ======== 통계 ======== */
 function renderStats(){
   const el=document.getElementById('stats-content');
   if(!members.length){el.innerHTML='<div class="empty">구성원을 먼저 추가해주세요</div>';return;}
@@ -432,31 +486,30 @@ function renderStats(){
   let streak=0;{const tmp=new Date(todayD);while(true){const k=dk(tmp);if(!totalH||!m.habits.every(h=>isChk(m.id,h.id,k)))break;streak++;tmp.setDate(tmp.getDate()-1);}}
   const done30=last30.filter(k=>totalH>0&&m.habits.every(h=>isChk(m.id,h.id,k))).length;
   const rate30=Math.round(done30/30*100);
-
-  let html=`<div class="smp-wrap">`;
-  members.forEach(mb=>{const cc=getC(mb.color),on=statMember===mb.id;html+=`<button class="smp-btn${on?' on':''}" style="${on?`background:${cc.text};`:''}" onclick="setSM(${mb.id})">${mb.name}</button>`;});
-  html+=`</div>
-  <div class="stat-cards">
-    <div class="stat-card"><div class="sl">오늘 달성률</div><div class="sv">${rateToday}<span class="su">%</span></div></div>
-    <div class="stat-card"><div class="sl">연속 달성</div><div class="sv">${streak}<span class="su">일</span></div></div>
-    <div class="stat-card"><div class="sl">30일 완료</div><div class="sv">${done30}<span class="su">일</span></div></div>
-    <div class="stat-card"><div class="sl">30일 달성률</div><div class="sv">${rate30}<span class="su">%</span></div></div>
-  </div>
-  <div class="chart-sec"><div class="chart-lbl">최근 30일 달성률</div>
-    <div style="position:relative;width:100%;height:180px"><canvas id="chartA"></canvas></div>
-  </div>`;
+  let html='<div class="smp-wrap">';
+  members.forEach(mb=>{const cc=getC(mb.color),on=statMember===mb.id;html+='<button class="smp-btn'+(on?' on':'')+'" style="'+(on?'background:'+cc.text+';':'')+'" onclick="setSM('+mb.id+')">'+mb.name+'</button>';});
+  html+='</div>'
+    +'<div class="stat-cards">'
+    +'<div class="stat-card"><div class="sl">오늘 달성률</div><div class="sv">'+rateToday+'<span class="su">%</span></div></div>'
+    +'<div class="stat-card"><div class="sl">연속 달성</div><div class="sv">'+streak+'<span class="su">일</span></div></div>'
+    +'<div class="stat-card"><div class="sl">30일 완료</div><div class="sv">'+done30+'<span class="su">일</span></div></div>'
+    +'<div class="stat-card"><div class="sl">30일 달성률</div><div class="sv">'+rate30+'<span class="su">%</span></div></div>'
+    +'</div>'
+    +'<div class="chart-sec"><div class="chart-lbl">최근 30일 달성률</div>'
+    +'<div style="position:relative;width:100%;height:180px"><canvas id="chartA"></canvas></div></div>';
   if(totalH>0){
-    html+=`<div class="chart-sec"><div class="chart-lbl">습관별 30일 달성률</div>`;
+    html+='<div class="chart-sec"><div class="chart-lbl">습관별 30일 달성률</div>';
     m.habits.forEach(h=>{const cnt=last30.filter(k=>isChk(m.id,h.id,k)).length,pct=Math.round(cnt/30*100);
-      html+=`<div class="hsr"><span style="font-size:16px;width:22px;text-align:center">${h.emoji}</span><span class="hsr-name">${h.name}</span><div class="hsr-track"><div class="hsr-fill" style="width:${pct}%;background:${c.text}"></div></div><span class="hsr-pct">${pct}%</span></div>`;
+      html+='<div class="hsr"><span style="font-size:16px;width:22px;text-align:center">'+h.emoji+'</span>'
+        +'<span class="hsr-name">'+h.name+'</span>'
+        +'<div class="hsr-track"><div class="hsr-fill" style="width:'+pct+'%;background:'+c.text+'"></div></div>'
+        +'<span class="hsr-pct">'+pct+'%</span></div>';
     });
-    html+=`</div><div class="chart-sec"><div class="chart-lbl">최근 7일 현황</div>
-      <div style="position:relative;width:100%;height:${Math.max(120,totalH*44+60)}px"><canvas id="chartB"></canvas></div>
-    </div>`;
+    html+='</div><div class="chart-sec"><div class="chart-lbl">최근 7일 현황</div>'
+      +'<div style="position:relative;width:100%;height:'+Math.max(120,totalH*44+60)+'px"><canvas id="chartB"></canvas></div></div>';
   }
   el.innerHTML=html;
-
-  const labels30=last30.map(k=>{const d=new Date(k);return(d.getMonth()+1)+'/'+(d.getDate());});
+  const labels30=last30.map(k=>{const d=new Date(k);return(d.getMonth()+1)+'/'+d.getDate();});
   const data30=last30.map(k=>totalH?Math.round(m.habits.filter(h=>isChk(m.id,h.id,k)).length/totalH*100):0);
   const gc=isDark()?'rgba(255,255,255,.06)':'rgba(0,0,0,.06)';
   const tc=isDark()?'#555':'#aaa';
@@ -465,15 +518,16 @@ function renderStats(){
     type:'line',
     data:{labels:labels30,datasets:[{data:data30,borderColor:c.text,backgroundColor:isDark()?c.bg+'30':c.bg,borderWidth:2,pointRadius:2,pointBackgroundColor:c.text,fill:true,tension:.35}]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.parsed.y+'%'}}},
-      scales:{x:{grid:{display:false},ticks:{font:{size:10},maxTicksLimit:7,color:tc}},y:{min:0,max:100,grid:{color:gc},ticks:{font:{size:10},callback:v=>v+'%',color:tc,stepSize:25}}}}
+      scales:{x:{grid:{display:false},ticks:{font:{size:10},maxTicksLimit:7,color:tc}},
+        y:{min:0,max:100,grid:{color:gc},ticks:{font:{size:10},callback:v=>v+'%',color:tc,stepSize:25}}}}
   });
   if(totalH>0&&document.getElementById('chartB')){
     if(chartB){try{chartB.destroy();}catch(e){}}
     const datasets=last7.map((k,i)=>{
-      const d=new Date(k),label=(d.getMonth()+1)+'/'+(d.getDate());
+      const d=new Date(k),label=(d.getMonth()+1)+'/'+d.getDate();
       const a=0.25+0.75*(i/6),hex=c.text;
       const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
-      return{label,data:m.habits.map(h=>isChk(m.id,h.id,k)?1:0),backgroundColor:`rgba(${r},${g},${b},${a.toFixed(2)})`,borderRadius:4,borderWidth:0};
+      return{label,data:m.habits.map(h=>isChk(m.id,h.id,k)?1:0),backgroundColor:'rgba('+r+','+g+','+b+','+a.toFixed(2)+')',borderRadius:4,borderWidth:0};
     });
     chartB=new Chart(document.getElementById('chartB'),{
       type:'bar',data:{labels:m.habits.map(h=>h.emoji+' '+h.name),datasets},
@@ -484,67 +538,94 @@ function renderStats(){
   }
 }
 
-/* ════ 달력 ════ */
+/* ======== 달력 ======== */
 function renderCal(){
   const el=document.getElementById('cal-content');
   const months=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
-  let html=`<div class="cal-nav">
-    <span class="cal-month">${calY}년 ${months[calM]}</span>
-    <div class="cal-btns">
-      <button onclick="cn(-1)">←</button>
-      <button onclick="cgt()" style="font-size:12px;width:auto;padding:0 8px;color:var(--text3)">이번 달</button>
-      <button onclick="cn(1)">→</button>
-    </div>
-  </div>
-  <div class="mf-wrap"><button class="mf-btn${calFilter==='all'?' on':''}" style="${calFilter==='all'?'background:#888;':''}" onclick="scf('all')">전체</button>`;
-  members.forEach(m=>{const cc=getC(m.color),on=calFilter===m.id;html+=`<button class="mf-btn${on?' on':''}" style="${on?`background:${cc.text};`:''}" onclick="scf(${m.id})">${m.name}</button>`;});
-  html+=`</div><div class="cgrid">`;
-  ['일','월','화','수','목','금','토'].forEach(d=>{html+=`<div class="cdow">${d}</div>`;});
+  let html='<div class="cal-nav">'
+    +'<span class="cal-month">'+calY+'년 '+months[calM]+'</span>'
+    +'<div class="cal-btns">'
+    +'<button onclick="cn(-1)">\u2190</button>'
+    +'<button class="cal-lnk" onclick="cgt()">이번 달</button>'
+    +'<button onclick="cn(1)">\u2192</button>'
+    +'</div></div>'
+    +'<div class="mf-wrap">'
+    +'<button class="mf-btn'+(calFilter==='all'?' on':'')+'" style="'+(calFilter==='all'?'background:#888888;':'')+'" onclick="scf(\'all\')">전체</button>';
+  members.forEach(m=>{const cc=getC(m.color),on=calFilter===m.id;
+    html+='<button class="mf-btn'+(on?' on':'')+'" style="'+(on?'background:'+cc.text+';':'')+'" onclick="scf('+m.id+')">'+m.name+'</button>';
+  });
+  html+='</div><div class="cgrid">';
+  ['일','월','화','수','목','금','토'].forEach(d=>{html+='<div class="cdow">'+d+'</div>';});
   const first=new Date(calY,calM,1),off=first.getDay(),dim=new Date(calY,calM+1,0).getDate(),prev=new Date(calY,calM,0).getDate();
   const cell=(date,other)=>{
     const k=dk(date),isT=k===todayKey,isSel=k===dk(curDay);
     let pips='';
-    if(!other){const tgt=calFilter==='all'?members:members.filter(m=>m.id===calFilter);
-      tgt.forEach(m=>{if(!m.habits.length)return;const done=m.habits.filter(h=>isChk(m.id,h.id,k)).length;
-        if(done>0){const cc=getC(m.color),full=done===m.habits.length;pips+=`<span class="cpip" style="background:${cc.text};opacity:${full?1:.5}"></span>`;}});
+    if(!other){
+      const tgt=calFilter==='all'?members:members.filter(m=>m.id===calFilter);
+      tgt.forEach(m=>{
+        if(!m.habits.length)return;
+        const done=m.habits.filter(h=>isChk(m.id,h.id,k)).length;
+        if(done>0){const cc=getC(m.color),full=done===m.habits.length;
+          pips+='<span class="cpip" style="background:'+cc.text+';opacity:'+(full?1:.5)+'"></span>';}
+      });
     }
-    return `<div class="cday${other?' other':''}${isT?' today':''}${isSel?' sel':''}" onclick="cclick('${k}')"><span class="cnum">${date.getDate()}</span>${pips?`<div class="cpips">${pips}</div>`:''}</div>`;
+    return '<div class="cday'+(other?' other':'')+(isT?' today':'')+(isSel?' sel':'')+'" onclick="cclick(\''+k+'\')"><span class="cnum">'+date.getDate()+'</span>'+(pips?'<div class="cpips">'+pips+'</div>':'')+'</div>';
   };
   for(let i=0;i<off;i++)html+=cell(new Date(calY,calM-1,prev-off+1+i),true);
   for(let d=1;d<=dim;d++)html+=cell(new Date(calY,calM,d),false);
   for(let i=1;i<=42-off-dim;i++)html+=cell(new Date(calY,calM+1,i),true);
-  html+=`</div>`;
+  html+='</div>';
   el.innerHTML=html;
 }
 
-/* ════ 설정 ════ */
+/* ======== 설정 ======== */
 function renderSettings(){
   const el=document.getElementById('settings-content');
-  let html=`<div class="sec-head"><span class="sec-lbl">구성원 (${members.length}/10)</span>${members.length<10?`<button class="btn-add" onclick="tmf()">+ 추가</button>`:''}</div>`;
-  if(showMForm){html+=`<div class="form-box"><div class="add-row"><input id="mi" placeholder="이름 입력..." onkeydown="if(event.key==='Enter')addM()" autofocus/><button onclick="addM()">추가</button></div></div>`;}
+  let html='<div class="sec-head">'
+    +'<span class="sec-lbl">구성원 ('+members.length+'/10)</span>'
+    +(members.length<10?'<button class="btn-add" onclick="tmf()">+ 추가</button>':'')
+    +'</div>';
+  if(showMForm){
+    html+='<div class="form-box"><div class="add-row">'
+      +'<input id="mi" placeholder="이름 입력..." onkeydown="if(event.key===\'Enter\')addM()" autofocus/>'
+      +'<button onclick="addM()">추가</button>'
+      +'</div></div>';
+  }
   members.forEach(m=>{
     const c=getC(m.color),isOpen=expandedM===m.id,em=selEm[m.id]||EMOJIS[0];
-    html+=`<div class="mset"><div class="mset-head" onclick="te(${m.id})">
-      <div class="av" style="background:${c.bg};color:${c.text};width:30px;height:30px;font-size:11px;flex-shrink:0">${m.name.slice(0,2)}</div>
-      <span style="flex:1;font-size:14px;font-weight:600;color:var(--text)">${m.name}</span>
-      <span style="font-size:12px;color:var(--text3);margin-right:4px">${m.habits.length}개</span>
-      <button class="mdel-btn" onclick="event.stopPropagation();delM(${m.id})">×</button>
-      <span class="mset-chev${isOpen?' open':''}">▾</span>
-    </div>`;
+    html+='<div class="mset"><div class="mset-head" onclick="te('+m.id+')">'
+      +'<div class="av" style="background:'+c.bg+';color:'+c.text+';width:30px;height:30px;font-size:11px;flex-shrink:0">'+m.name.slice(0,2)+'</div>'
+      +'<span style="flex:1;font-size:14px;font-weight:600;color:var(--text)">'+m.name+'</span>'
+      +'<span style="font-size:12px;color:var(--text3);margin-right:4px">'+m.habits.length+'개</span>'
+      +'<button class="mdel-btn" onclick="event.stopPropagation();delM('+m.id+')">\u00D7</button>'
+      +'<span class="mset-chev'+(isOpen?' open':'')+'">&#9662;</span>'
+      +'</div>';
     if(isOpen){
-      html+=`<div class="mset-body">`;
-      if(m.habits.length)m.habits.forEach(h=>{html+=`<div class="htag"><span style="font-size:16px;width:22px;text-align:center">${h.emoji}</span><span style="flex:1;font-size:13px;color:var(--text)">${h.name}</span><button class="htag-del" onclick="delH(${m.id},${h.id})">×</button></div>`;});
-      else html+=`<div style="font-size:13px;color:var(--text3);padding:6px 0 10px">아직 습관이 없어요.</div>`;
-      html+=`<div style="margin-top:12px"><div class="em-row">${EMOJIS.map(e=>`<span class="em${e===em?' sel':''}" onclick="pe(${m.id},'${e}',this)">${e}</span>`).join('')}</div>
-        <div class="add-row"><input id="hi-${m.id}" placeholder="습관 이름..." onkeydown="if(event.key==='Enter')addH(${m.id})"/><button onclick="addH(${m.id})">추가</button></div>
-      </div></div>`;
+      html+='<div class="mset-body">';
+      if(m.habits.length){
+        m.habits.forEach(h=>{
+          html+='<div class="htag">'
+            +'<span style="font-size:16px;width:22px;text-align:center">'+h.emoji+'</span>'
+            +'<span style="flex:1;font-size:13px;color:var(--text)">'+h.name+'</span>'
+            +'<button class="htag-del" onclick="delH('+m.id+','+h.id+')">\u00D7</button>'
+            +'</div>';
+        });
+      }else{
+        html+='<div style="font-size:13px;color:var(--text3);padding:6px 0 10px">아직 습관이 없어요.</div>';
+      }
+      html+='<div style="margin-top:12px"><div class="em-row">'
+        +EMOJIS.map(e=>'<span class="em'+(e===em?' sel':'')+'" onclick="pe('+m.id+',\''+e+'\',this)">'+e+'</span>').join('')
+        +'</div><div class="add-row">'
+        +'<input id="hi-'+m.id+'" placeholder="습관 이름..." onkeydown="if(event.key===\'Enter\')addH('+m.id+')"/>'
+        +'<button onclick="addH('+m.id+')">추가</button>'
+        +'</div></div></div>';
     }
-    html+=`</div>`;
+    html+='</div>';
   });
   el.innerHTML=html;
 }
 
-/* handlers */
+/* ---- 핸들러 ---- */
 function nd(d){const n=new Date(curDay);n.setDate(n.getDate()+d);if(n>todayD)return;curDay=n;render();}
 function gt(){curDay=new Date(todayD);render();}
 function cn(d){calM+=d;if(calM>11){calM=0;calY++;}if(calM<0){calM=11;calY--;}render();}
@@ -562,7 +643,12 @@ async function addM(){
   if(!statMember)statMember=members[0].id;
   showMForm=false;render();await saveMembers();
 }
-async function delM(id){members=members.filter(m=>m.id!==id);if(expandedM===id)expandedM=null;if(statMember===id)statMember=members[0]?.id||null;render();await saveMembers();}
+async function delM(id){
+  members=members.filter(m=>m.id!==id);
+  if(expandedM===id)expandedM=null;
+  if(statMember===id)statMember=members[0]?.id||null;
+  render();await saveMembers();
+}
 function te(id){expandedM=expandedM===id?null:id;if(!selEm[id])selEm[id]=EMOJIS[0];render();}
 function pe(mId,e,el){selEm[mId]=e;el.closest('.mset-body').querySelectorAll('.em').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');}
 async function addH(mId){
@@ -572,30 +658,48 @@ async function addH(mId){
   m.habits.push({id:nextHId++,emoji:selEm[mId]||EMOJIS[0],name});
   render();await saveMembers();
 }
-async function delH(mId,hId){const m=members.find(x=>x.id===mId);if(!m)return;m.habits=m.habits.filter(h=>h.id!==hId);render();await saveMembers();}
-
-/* PWA install */
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();deferredPrompt=e;
-  document.getElementById('install-banner').classList.add('show');
-});
-function installApp(){
-  if(!deferredPrompt)return;
-  deferredPrompt.prompt();
-  deferredPrompt.userChoice.then(()=>{deferredPrompt=null;dismissInstall();});
-}
-function dismissInstall(){document.getElementById('install-banner').classList.remove('show');}
-
-/* service worker */
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
-  });
+async function delH(mId,hId){
+  const m=members.find(x=>x.id===mId);if(!m)return;
+  m.habits=m.habits.filter(h=>h.id!==hId);
+  render();await saveMembers();
 }
 
-/* boot */
-loadAll().then(()=>{render();startListeners();});
+/* ================================================
+   STEP 1: 즉시 로컬 렌더링 (Firebase 무관)
+   ================================================ */
+loadLocal();
+render();
+
+/* ================================================
+   STEP 2: Firebase 동적 로드 (실패해도 무관)
+   ================================================ */
+(function(){
+  var s1=document.createElement('script');
+  s1.src='https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js';
+  s1.onload=function(){
+    var s2=document.createElement('script');
+    s2.src='https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js';
+    s2.onload=function(){
+      try{
+        if(!firebase.apps.length){
+          firebase.initializeApp({
+            apiKey:'AIzaSyB-ebtxkbxOjGwRblXQHbkFN_R2IsInpdc',
+            authDomain:'habit-room.firebaseapp.com',
+            databaseURL:'https://habit-room-default-rtdb.asia-southeast1.firebasedatabase.app',
+            projectId:'habit-room'
+          });
+        }
+        fbDB=firebase.database();
+        fbConnected=true;
+        loadFromFirebase();
+      }catch(e){ss('err','Firebase 초기화 실패');}
+    };
+    s2.onerror=function(){ss('err','DB 스크립트 로드 실패');};
+    document.head.appendChild(s2);
+  };
+  s1.onerror=function(){ss('err','Firebase 스크립트 로드 실패');};
+  document.head.appendChild(s1);
+})();
 </script>
 </body>
 </html>
